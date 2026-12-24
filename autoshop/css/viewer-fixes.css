@@ -1,0 +1,94 @@
+@font-face {
+  font-family: ProximaNova;
+  src: local("Segoe UI"), local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: ProximaNova;
+  src: local("Segoe UI Italic"), local("Arial Italic");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: ProximaNova-Condensed;
+  src: local("Segoe UI"), local("Arial Narrow");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: ProximaNova-ExtraCondensed;
+  src: local("Arial Narrow"), local("Segoe UI");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: TSProximaNova;
+  src: local("Segoe UI"), local("Arial");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Match in-game HUD scale (1080p reference) */
+html.cef-hud-viewport {
+  font-size: calc(100vh / 1080 * 21.3px) !important;
+}
+
+/* HUD layout fixes for CEF viewer (no game radar/minimap context) */
+.hud[data-v-05d63668] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hud[data-v-05d63668] .right-panel[data-v-5cabb348] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: auto;
+  z-index: 6;
+}
+
+.hud[data-v-05d63668] .chat-container {
+  position: absolute;
+  top: 1.2vh;
+  left: 1.2vh;
+  z-index: 4;
+}
+
+.hud .compass[data-v-723681d2] {
+  position: absolute;
+  top: 0.8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.hud[data-v-05d63668] .top-map-panel[data-v-9b9f81aa] {
+  z-index: 3;
+}
+
+.hud[data-v-05d63668] .user-container[data-v-8f7df91f] {
+  z-index: 3;
+}
+
+.hud[data-v-05d63668] .keys-block-main[data-v-e9d304d4] {
+  z-index: 4;
+}
+
+/* New HUD keys are vertically centered in CSS; viewer repositions them under the mission block */
+.hud[data-v-05d63668] .keys-block-main[data-v-e9d304d4][style*="top"] {
+  transform: none !important;
+}
+
+/* Transparent app root when parent uses custom background */
+html.cef-viewer-custom-bg,
+html.cef-viewer-custom-bg body,
+html.cef-viewer-custom-bg #app {
+  background: transparent !important;
+}
