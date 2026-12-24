@@ -1,0 +1,23 @@
+name: fetch-autoshop-zip
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download zip and emit base64
+        run: |
+          set -euo pipefail
+          echo "Downloading autoshop reference zip from catbox..."
+          if ! curl -fSL --retry 2 --max-time 300 -o /tmp/autoshop.zip "https://litter.catbox.moe/n5qcuil6vdsnqku6.zip"; then
+            echo "DOWNLOAD_FAILED: catbox link unreachable or expired"
+            exit 1
+          fi
+          echo "ZIP_SIZE=$(stat -c %s /tmp/autoshop.zip)"
+          base64 -w 0 /tmp/autoshop.zip | fold -b -w 30000 > /tmp/b64.txt
+          echo "B64_BEGIN"
+          cat /tmp/b64.txt
+          echo ""
+          echo "B64_END"
